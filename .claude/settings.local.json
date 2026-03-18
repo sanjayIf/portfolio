@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(export PATH=\"/c/Users/Sanjay/AppData/Local/nvm/v22.22.1:$PATH\")",
+      "Bash(npm install:*)"
+    ]
+  }
+}

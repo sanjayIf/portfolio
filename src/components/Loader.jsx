@@ -1,9 +1,21 @@
-export function Loader({ ready }) {
+import { useState, useEffect } from 'react'
+
+export function Loader({ onDone }) {
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDone(true)
+      setTimeout(onDone, 800)
+    }, 1800)
+    return () => clearTimeout(t)
+  }, [onDone])
+
   return (
-    <div className={`loader-screen ${ready ? 'fade-out' : ''}`}>
-      <div className="loader-text">SANJAY PATELIYA</div>
-      <div className="loader-bar-track">
-        <div className="loader-bar-fill" style={{ width: ready ? '100%' : '60%' }} />
+    <div className={`loader ${done ? 'done' : ''}`}>
+      <div className="loader-name">Sanjay Pateliya</div>
+      <div className="loader-bar">
+        <div className="loader-fill" />
       </div>
     </div>
   )

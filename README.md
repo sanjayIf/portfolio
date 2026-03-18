@@ -1,33 +1,36 @@
 # Sanjay Pateliya — Portfolio
 
-My personal portfolio website. Built with React and Three.js for a bit of visual flair without going overboard.
+My personal 3D portfolio site. Full scroll-driven Three.js experience with postprocessing, particle systems, and per-section camera choreography.
 
 **Live:** _coming soon_
 
-## What's in here
+## What it does
 
-- Scroll-based single page layout with a fixed 3D background (floating wireframe shapes + particles)
-- Sections: Hero, About, Skills, Projects, Timeline, Contact
-- Project cards open in a modal with full details and tech stack
-- Responsive down to mobile
-- GSAP animations on the hero entrance
+You scroll through a continuous 3D world. The camera flies along a choreographed path through six distinct environments — each section is its own 3D scene with interactive elements. Bloom makes emissive surfaces glow, chromatic aberration adds cinematic edge fringing, and a vignette darkens the corners.
+
+Sections:
+- **Hero** — 3D text with bloom glow, spiral galaxy particles, wireframe geometry ring orbiting the name, reflective grid floor
+- **About** — floating terminal screen with bio and stat cards, orbiting tech cubes (Laravel, React, Python, etc.)
+- **Skills** — cylindrical towers rising from a circular reflective platform, height = skill level, glowing tip caps, radial layout
+- **Projects** — corridor of 8 project panels (4 left, 4 right), click any to open a full modal with details
+- **Timeline** — glowing tube path with pulsing milestone nodes, CatmullRomCurve3 for the spline
+- **Contact** — terminal-style form, wireframe social cubes for GitHub/LinkedIn/Email
 
 ## Tech
 
 - React 19 + Vite
-- React Three Fiber / Drei (3D background layer)
-- GSAP (animations)
-- Tailwind CSS (utility styles)
-- Zustand (state)
+- React Three Fiber + Drei (ScrollControls, Text, Float, MeshReflectorMaterial, Stars, Html)
+- @react-three/postprocessing (Bloom, ChromaticAberration, Vignette)
+- GSAP (camera timeline synced to scroll offset)
+- Zustand (state management)
+- Tailwind CSS
 
-## Getting started
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
-
-Runs on `localhost:5173` by default.
 
 ## Build
 
@@ -36,14 +39,19 @@ npm run build
 npm run preview
 ```
 
-## Project structure
+## Structure
 
 ```
 src/
 ├── components/
-│   ├── Background.jsx       # R3F canvas with particles + floating geometry
+│   ├── Experience.jsx         # ScrollControls root, all 3D content
+│   ├── CameraRig.jsx          # GSAP timeline driven by scroll offset
+│   ├── Effects.jsx            # Bloom + ChromaticAberration + Vignette
+│   ├── Particles.jsx          # 2000 particles in spiral galaxy formation
+│   ├── Navigation.jsx         # fixed nav bar overlay
+│   ├── ScrollProgress.jsx     # dot indicators on the right edge
+│   ├── ProjectModal.jsx       # HTML modal for project details
 │   ├── Loader.jsx
-│   ├── Navigation.jsx
 │   └── sections/
 │       ├── Hero.jsx
 │       ├── About.jsx
@@ -52,8 +60,8 @@ src/
 │       ├── Timeline.jsx
 │       └── Contact.jsx
 ├── data/
-│   ├── projects.js           # 8 selected projects
-│   └── skills.js             # skill categories + levels
+│   ├── projects.js
+│   └── skills.js
 ├── store/
 │   └── useStore.js
 ├── styles/
@@ -64,10 +72,11 @@ src/
 
 ## Notes
 
-- The 3D background is intentionally lightweight — just wireframes and particles so it doesn't compete with the content
-- No external 3D models, everything is procedural geometry through R3F
-- Contact form opens the user's mail client (no backend needed for now)
-- Social links in the contact section need to be updated with real URLs
+- No external 3D models. Everything is procedural R3F geometry
+- Selective bloom: only materials with emissiveIntensity > 1 glow (luminanceThreshold = 1)
+- Camera path uses GSAP timeline seek'd to drei scroll offset each frame
+- Contact form opens mailto (no backend needed)
+- Social links need real URLs
 
 ## License
 

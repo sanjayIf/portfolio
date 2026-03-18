@@ -5,8 +5,8 @@ export const useStore = create((set) => ({
   selectedProject: null,
   loaded: false,
 
-  setActiveSection: (section) => set({ activeSection: section }),
-  setSelectedProject: (project) => set({ selectedProject: project }),
-  clearSelectedProject: () => set({ selectedProject: null }),
+  setActiveSection: (s) => set({ activeSection: s }),
+  openProject: (p) => set({ selectedProject: p }),
+  closeProject: () => set({ selectedProject: null }),
   setLoaded: () => set({ loaded: true }),
 }))

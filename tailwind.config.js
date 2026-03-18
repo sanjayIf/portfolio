@@ -3,15 +3,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        mono: ['JetBrains Mono', 'monospace'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
-        void: '#0a0a0a',
-        accent: '#4fc3f7',
-        copper: '#b87333',
-        silver: '#c0c0c0',
-        teal: '#2dd4bf',
+        bg:      '#1e1b18',
+        cream:   '#faf5ee',
+        accent:  '#d4956a',
+        forest:  '#4a9e7e',
+        violet:  '#8872b8',
+        amber:   '#c89040',
       },
     },
   },

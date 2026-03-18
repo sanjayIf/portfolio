@@ -1,46 +1,67 @@
-import { useRef, useEffect } from 'react'
-import gsap from 'gsap'
+import { Hero3D } from '../Hero3D'
 
-export function Hero() {
-  const titleRef = useRef()
-  const subtitleRef = useRef()
-  const ctaRef = useRef()
-
-  useEffect(() => {
-    const tl = gsap.timeline({ delay: 1.5 })
-    tl.fromTo(titleRef.current, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' })
-    tl.fromTo(subtitleRef.current, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.3')
-    tl.fromTo(ctaRef.current, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.2')
-  }, [])
-
-  function scrollToProjects() {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
+export function HeroSection() {
   return (
-    <section id="hero" className="section hero-section">
-      <div className="hero-content">
-        <div className="hero-tag">BACKEND DEVELOPER</div>
-        <h1 ref={titleRef} className="hero-title">
+    <section id="hero" className="hero">
+      <div className="hero-text">
+        <p className="hero-label">Backend Developer</p>
+
+        <h1 className="hero-name">
           Sanjay<br />
-          <span className="hero-title-accent">Pateliya</span>
+          Pateliya
         </h1>
-        <p ref={subtitleRef} className="hero-subtitle">
-          I build backends for VR/AR apps, medical platforms,
-          and real-time systems. Laravel, Python, Node.js — 19 projects shipped.
+
+        <p className="hero-sub">
+          Backend developer focused on building robust APIs, data pipelines,
+          and real-time systems for complex, production-grade applications.
         </p>
-        <div ref={ctaRef} className="hero-cta">
-          <button className="btn-primary" onClick={scrollToProjects}>View Projects</button>
-          <button className="btn-ghost" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+
+        <div className="hero-cta">
+          <button
+            className="cta-primary"
+            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            View Work
+          </button>
+          <button
+            className="cta-secondary"
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+          >
             Get in Touch
           </button>
         </div>
+
+        <div className="hero-facts">
+          <div className="fact">
+            <span className="fact-n">19</span>
+            <span className="fact-l">Projects</span>
+          </div>
+          <div className="fact">
+            <span className="fact-n">5+</span>
+            <span className="fact-l">VR / AR Backends</span>
+          </div>
+          <div className="fact">
+            <span className="fact-n">Laravel</span>
+            <span className="fact-l">Primary Framework</span>
+          </div>
+          <div className="fact">
+            <span className="fact-n">AWS</span>
+            <span className="fact-l">Cloud Deployed</span>
+          </div>
+        </div>
       </div>
 
-      <div className="scroll-indicator">
-        <div className="scroll-line" />
-        <span>scroll</span>
+      <div className="hero-visual">
+        <Hero3D />
       </div>
+
+      <a
+        className="hero-scroll"
+        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+      >
+        <span>scroll</span>
+        <div className="scroll-line-anim" />
+      </a>
     </section>
   )
 }

@@ -1,47 +1,40 @@
-import { useState, useEffect } from 'react'
-import { SECTION_LIST } from '../utils/constants'
+import { useEffect, useRef } from 'react'
+import { useStore } from '../store/useStore'
+import { SECTIONS } from '../utils/constants'
 
 export function Navigation() {
-  const [active, setActive] = useState('hero')
-  const [scrolled, setScrolled] = useState(false)
+  const active = useStore((s) => s.activeSection)
+  const setActive = useStore((s) => s.setActiveSection)
+  const obs = useRef(null)
 
   useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 50)
+    const els = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean)
+    obs.current = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
+      { rootMargin: '-10% 0px -60% 0px', threshold: 0 }
+    )
+    els.forEach((el) => obs.current.observe(el))
+    return () => obs.current?.disconnect()
+  }, [setActive])
 
-      const sections = SECTION_LIST.map((id) => document.getElementById(id))
-      const scrollPos = window.scrollY + window.innerHeight / 3
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        if (sections[i] && sections[i].offsetTop <= scrollPos) {
-          setActive(SECTION_LIST[i])
-          break
-        }
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  function scrollTo(id) {
+  function go(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <nav className={`nav-bar ${scrolled ? 'nav-scrolled' : ''}`}>
-      <div className="nav-logo" onClick={() => scrollTo('hero')}>SP</div>
-      <div className="nav-links">
-        {SECTION_LIST.filter((s) => s !== 'hero').map((section) => (
+    <header className="nav">
+      <button className="nav-brand" onClick={() => go('hero')}>SP</button>
+      <nav className="nav-menu">
+        {SECTIONS.filter((s) => s !== 'hero').map((s) => (
           <button
-            key={section}
-            className={`nav-link ${active === section ? 'active' : ''}`}
-            onClick={() => scrollTo(section)}
+            key={s}
+            className={`nav-item ${active === s ? 'active' : ''}`}
+            onClick={() => go(s)}
           >
-            {section}
+            {s}
           </button>
         ))}
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }

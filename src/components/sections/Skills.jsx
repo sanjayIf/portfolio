@@ -1,40 +1,58 @@
 import { skillCategories } from '../../data/skills'
 
-function SkillBar({ name, level }) {
-  return (
-    <div className="skill-row">
-      <div className="skill-name">{name}</div>
-      <div className="skill-track">
-        <div className="skill-fill" style={{ width: `${level * 100}%` }} />
-      </div>
-    </div>
-  )
-}
+const tools = [
+  'Git', 'Postman', 'REST API', 'JWT', 'Laravel Spatie',
+  'Agora.io', 'Figma', 'Vite', 'DICOM', 'Artisan CLI',
+  'Docker basics', 'phpMyAdmin', 'Composer', 'Alpine.js', 'Linux',
+]
 
-function SkillGroup({ category }) {
+export function SkillsSection() {
   return (
-    <div className="skill-group">
-      <div className="skill-group-header">
-        <span className="skill-dot" style={{ background: category.color }} />
-        <h3 className="skill-group-name">{category.name}</h3>
-      </div>
-      {category.skills.map((skill) => (
-        <SkillBar key={skill.name} name={skill.name} level={skill.level} />
-      ))}
-    </div>
-  )
-}
+    <section id="skills" className="section section-alt">
+      <div className="container">
+        <div className="section-label">
+          <span className="label-num">02</span>
+          <span className="label-text">Skills</span>
+        </div>
 
-export function Skills() {
-  return (
-    <section id="skills" className="section">
-      <div className="section-inner">
-        <div className="section-label">02 — SKILLS</div>
-        <h2 className="section-title">Tools & Technologies</h2>
-        <div className="skills-grid">
+        <div className="sk-header">
+          <h2 className="section-heading">Tech Stack</h2>
+          <p className="sk-count">{skillCategories.reduce((a, c) => a + c.skills.length, 0)} technologies</p>
+        </div>
+
+        <div className="sk-table">
           {skillCategories.map((cat) => (
-            <SkillGroup key={cat.name} category={cat} />
+            <div key={cat.name} className="sk-row">
+              <div className="sk-cat">
+                <span className="sk-cat-dot" style={{ background: cat.color }} />
+                <span className="sk-cat-name" style={{ color: cat.color }}>{cat.name}</span>
+              </div>
+              <div className="sk-pills">
+                {cat.skills.map((s) => (
+                  <span
+                    key={s.name}
+                    className={`sk-pill ${s.level >= 0.8 ? 'sk-pill-primary' : ''}`}
+                    style={s.level >= 0.8 ? {
+                      background: `${cat.color}14`,
+                      borderColor: `${cat.color}55`,
+                      color: cat.color,
+                    } : {}}
+                  >
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
+        </div>
+
+        <div className="sk-tools">
+          <span className="sk-tools-label">Tools & Environment</span>
+          <div className="sk-tools-list">
+            {tools.map((t) => (
+              <span key={t} className="sk-tool">{t}</span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

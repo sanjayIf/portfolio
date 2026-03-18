@@ -1,8 +1,10 @@
+import { MagneticField } from '../MagneticField'
+
 const stats = [
   { n: '19', l: 'Projects Shipped' },
   { n: '5+', l: 'VR / AR Backends' },
   { n: '3+', l: 'Years Experience' },
-  { n: 'AWS', l: 'Cloud Deployments' },
+  { n: 'AWS', l: 'Cloud Deployed' },
 ]
 
 export function AboutSection() {
@@ -14,12 +16,14 @@ export function AboutSection() {
           <span className="label-text">About</span>
         </div>
 
+        <h2 className="section-heading about-heading">
+          Building the invisible layer<br />
+          that makes things work.
+        </h2>
+
         <div className="about-grid">
           <div className="about-left">
-            <h2 className="section-heading">
-              Building the invisible layer<br />
-              that makes things work.
-            </h2>
+            <MagneticField />
           </div>
 
           <div className="about-right">

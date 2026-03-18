@@ -1,4 +1,4 @@
-import { MagneticField } from '../MagneticField'
+import { CosmosScene } from '../CosmosScene'
 
 const stats = [
   { n: '19', l: 'Projects Shipped' },
@@ -23,7 +23,7 @@ export function AboutSection() {
 
         <div className="about-grid">
           <div className="about-left">
-            <MagneticField />
+            <CosmosScene />
           </div>
 
           <div className="about-right">

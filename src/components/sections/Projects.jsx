@@ -1,91 +1,73 @@
-import { useState } from 'react'
-import { projects } from '../../data/projects'
-import { useStore } from '../../store/useStore'
-
-const catColor = { backend: '#00c9a7', fullstack: '#7c6af5', frontend: '#f5a623' }
-const catLabel = { backend: 'Backend', fullstack: 'Full-Stack', frontend: 'Frontend' }
-const statusLabel = { wip: 'WIP', discontinued: 'Discontinued', prototype: 'Prototype', design: 'Design' }
-
-const FILTERS = [
-  { key: 'all',       label: 'All' },
-  { key: 'backend',   label: 'Backend' },
-  { key: 'fullstack', label: 'Full-Stack' },
-  { key: 'frontend',  label: 'Frontend' },
-]
-
-function ProjectCard({ project }) {
-  const open = useStore((s) => s.openProject)
-  const color = catColor[project.category] || '#00c9a7'
-  const idx = projects.indexOf(project)
-
-  return (
-    <article className="proj-card" style={{ '--cat': color }} onClick={() => open(project)}>
-      <div className="proj-card-top">
-        <span className="proj-card-num">{String(idx + 1).padStart(2, '0')}</span>
-        <span className="proj-card-cat" style={{ color }}>{catLabel[project.category]}</span>
-      </div>
-
-      <div className="proj-card-body">
-        <h3 className="proj-card-title">{project.title}</h3>
-        <p className="proj-card-sub">{project.subtitle}</p>
-      </div>
-
-      <div className="proj-card-foot">
-        <div className="proj-card-tags">
-          {project.tech.slice(0, 3).map((t) => (
-            <span key={t} className="proj-tag">{t}</span>
-          ))}
-          {project.tech.length > 3 && (
-            <span className="proj-tag-more">+{project.tech.length - 3}</span>
-          )}
-        </div>
-        <div className="proj-card-right">
-          {project.status && (
-            <span className="proj-card-badge">{statusLabel[project.status]}</span>
-          )}
-          <span className="proj-card-arrow">↗</span>
-        </div>
-      </div>
-    </article>
-  )
-}
+import { useState, useEffect } from 'react'
+import { setupProjectRowSurprise } from '../../animations/surprises'
 
 export function ProjectsSection() {
-  const [active, setActive] = useState('all')
-  const filtered = active === 'all' ? projects : projects.filter((p) => p.category === active)
+  const [openId, setOpenId] = useState(null)
+
+  const featured = [
+    {
+      id: 1,
+      title: 'Real-time Data Pipeline',
+      subtitle: 'Go, PostgreSQL, Redis',
+      desc: 'Built a distributed data ingestion system handling 100k+ events/sec. Learned a lot about backpressure, buffering, and when premature optimization actually matters.',
+      tech: ['Go', 'PostgreSQL', 'Redis', 'gRPC']
+    },
+    {
+      id: 2,
+      title: 'VR Collaboration Platform',
+      subtitle: 'React, Node.js, WebXR',
+      desc: 'Explored WebXR APIs and spatial networking. The VR part is cool, but the hard part was latency-tolerant interaction models. Still iterating on this one.',
+      tech: ['React', 'Node.js', 'WebXR', 'WebSockets']
+    }
+  ]
+
+  const projects = [
+    { id: 3, name: 'API Gateway', tech: 'Go, Docker' },
+    { id: 4, name: 'CLI Tools', tech: 'TypeScript, Node' },
+    { id: 5, name: 'Dashboard', tech: 'React, D3' }
+  ]
+
+  useEffect(() => {
+    const rows = document.querySelectorAll('.proj-row')
+    rows.forEach((row, idx) => {
+      if (idx === 0) setupProjectRowSurprise(row)
+    })
+  }, [])
 
   return (
-    <section id="projects" className="section">
+    <section className="projects" id="projects">
       <div className="container">
-        <div className="section-label">
-          <span className="label-num">03</span>
-          <span className="label-text">Projects</span>
+        <h2 className="projects-heading">Recent Work</h2>
+
+        <div style={{ marginBottom: '72px' }}>
+          {featured.map(p => (
+            <div key={p.id} className="featured-item">
+              <div>
+                <h3 className="featured-title">{p.title}</h3>
+                <div className="featured-subtitle">{p.subtitle}</div>
+                <div className="featured-tech">
+                  {p.tech.map(t => <span key={t}>{t}</span>)}
+                </div>
+              </div>
+              <p className="featured-desc">{p.desc}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="projects-header">
-          <h2 className="section-heading">All Work</h2>
-          <div className="proj-filters">
-            {FILTERS.map((f) => {
-              const count = f.key === 'all'
-                ? projects.length
-                : projects.filter((p) => p.category === f.key).length
-              return (
-                <button
-                  key={f.key}
-                  className={`proj-filter-btn ${active === f.key ? 'active' : ''}`}
-                  onClick={() => setActive(f.key)}
-                >
-                  {f.label}
-                  <span className="proj-filter-count">{count}</span>
-                </button>
-              )
-            })}
+        <div style={{ marginBottom: '24px' }}>
+          <div className="proj-filter-label" style={{ fontSize: '11px', color: 'var(--text-3)', marginBottom: '16px' }}>
+            Other projects
           </div>
         </div>
 
-        <div className="proj-grid">
-          {filtered.map((p) => (
-            <ProjectCard key={p.id} project={p} />
+        <div>
+          {projects.map(p => (
+            <div key={p.id} className="proj-row">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="proj-title">{p.name}</span>
+                <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>{p.tech}</span>
+              </div>
+            </div>
           ))}
         </div>
       </div>

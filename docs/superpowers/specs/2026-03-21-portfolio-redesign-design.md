@@ -81,6 +81,14 @@ The contrast creates drama without rotation or layout tricks.
 - **Skills:** List competencies naturally, note areas still exploring
 - **Projects:** Explain what you learned, not just what shipped
 
+**Before/After Example:**
+
+*Before (AI-generated tone):*
+> "Full-stack engineer with expertise in backend architecture, VR/AR development, and cloud infrastructure. Experienced in React, Go, and modern DevOps practices. Passionate about building scalable systems."
+
+*After (Raw & Honest):*
+> "I build backends that scale (usually on the first try, sometimes not). Experimenting with VR and AR. I'm comfortable with Go and React. Still learning how to balance performance with maintainability."
+
 ---
 
 ## Layout & Grid
@@ -116,10 +124,18 @@ The contrast creates drama without rotation or layout tricks.
 - Scroll trigger that reverses animation direction unexpectedly
 - One section that has slightly off-beat timing (intentional, not buggy)
 
+**Where surprises go:**
+- Project rows (one hover jiggles or pauses)
+- Scroll reveal on skills section (one unexpected timing shift)
+- CTA button on hero (slight delay before color change)
+- One social link on contact (glitch effect on hover)
+- *Not* on every interactive element — be selective
+
 **Constraints:**
 - Never break usability (surprises must be delightful, not confusing)
 - Keep surprises rare and intentional (not every interaction)
-- Mobile: disable surprise animations if motion causes janky UX
+- Mobile (below 768px): disable all surprise animations. Use `@media (max-width: 768px)` to revert to standard behavior
+- Respect `prefers-reduced-motion` — no surprises if user has motion preference set
 
 ---
 

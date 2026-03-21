@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react'
 import { Navigation } from './components/Navigation'
 import { Loader } from './components/Loader'
-import { ProjectModal } from './components/ProjectModal'
 import { ScrollAnimations } from './components/ScrollAnimations'
 import { HeroSection } from './components/sections/Hero'
 import { AboutSection } from './components/sections/About'
@@ -26,7 +25,6 @@ function App() {
         <TimelineSection />
         <ContactSection />
       </main>
-      <ProjectModal />
       <ScrollAnimations />
     </>
   )

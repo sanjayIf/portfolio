@@ -208,14 +208,17 @@ body::after {
 }
 
 /* ── about ── */
-.about { padding: 140px 0 120px; }
+.about {
+  padding: 140px 0 120px;
+  background: var(--bg);
+}
 
 .about-lead {
   font-family: var(--serif);
-  font-size: clamp(30px, 4.5vw, 48px);
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 400;
   font-style: italic;
-  color: var(--text);
+  color: var(--accent);
   line-height: 1.2;
   letter-spacing: -0.5px;
   margin-bottom: 64px;
@@ -225,19 +228,23 @@ body::after {
 .about-body-wrap {
   max-width: 580px;
   margin-left: auto;
+  background: var(--surface);
+  padding: 48px;
+  border-radius: 2px;
 }
 
 .about-body {
-  font-size: 15px;
-  line-height: 1.85;
+  font-size: 13px;
+  line-height: 1.8;
   color: var(--text-2);
   margin-bottom: 20px;
 }
 
 .about-stats {
-  font-size: 13px;
+  font-size: 11px;
   color: var(--text-3);
   margin-top: 36px;
+  letter-spacing: 0.5px;
 }
 
 /* ── skills ── */

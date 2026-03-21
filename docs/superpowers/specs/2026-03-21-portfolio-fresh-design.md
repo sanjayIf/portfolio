@@ -99,8 +99,9 @@ Go, PostgreSQL, Redis, gRPC
 
 ### Image Requirements
 - All project images must be high-quality screenshots/demos
-- Consistent aspect ratio (16:9 or 4:3)
+- **Consistent aspect ratio: 16:9** (standard, scannable in grid)
 - Optimized for web (WebP, lazy-loaded)
+- Use CSS object-fit: cover for consistent display
 
 ---
 
@@ -115,7 +116,7 @@ Go, PostgreSQL, Redis, gRPC
 ```
 Let's work together
 
-sanjay@example.com
+[YOUR_EMAIL@domain.com]
 
 GitHub    LinkedIn    Twitter
 
@@ -124,9 +125,14 @@ GitHub    LinkedIn    Twitter
 
 ### Details
 - Email as large clickable link (mailto:)
-- Social links small, subtle, text-only
+- Social links: GitHub, LinkedIn, Twitter (to be added)
+- All links are external (target="_blank")
 - No newsletter signup, no forms
 - Direct and simple
+
+### TODO
+- [ ] Add real email address
+- [ ] Add GitHub, LinkedIn, Twitter URLs
 
 ---
 
@@ -136,14 +142,16 @@ GitHub    LinkedIn    Twitter
 - Fixed position, sticky on scroll
 - Appears when scrolling down, hides at top
 - Minimal, clean styling
+- **Mobile:** Collapses to hamburger menu icon (click expands/collapses)
 
 ### Content
 - Logo/name on left (clickable, scrolls to hero)
 - Right side: small menu links
-  - Projects (scroll)
-  - Contact (scroll)
-  - GitHub (external)
+  - Projects (scroll to projects section)
+  - Contact (scroll to contact section)
+  - GitHub (external, to be added)
 - Minimal spacing, no clutter
+- Mobile: Hamburger toggles full-screen overlay menu
 
 ### Styling
 - Same background as page
@@ -155,11 +163,12 @@ GitHub    LinkedIn    Twitter
 ## Visual System
 
 ### Color Palette
-- **Background:** Off-white (#faf7f2) or light gray (#f5f5f5)
+- **Background:** Off-white (#faf7f2)
 - **Text Primary:** Dark brown/black (#2d2622)
-- **Text Secondary:** Muted gray (#7a6f68 or similar)
-- **Accent:** One color for CTAs (#c85a3a or similar warm tone)
+- **Text Secondary:** Muted gray (#7a6f68)
+- **Accent:** Warm terracotta (#c85a3a) for CTAs, hovers, highlights
 - **No busy palette** — contrast and hierarchy only
+- Remove old red accent (#e63946) from config
 
 ### Typography
 - **Headlines:** Bold sans-serif or serif (Instrument Serif, Georgia, or system)
@@ -188,7 +197,8 @@ GitHub    LinkedIn    Twitter
   - Project cards: subtle elevation (box-shadow increase) or slight scale (1.02x)
   - Links: color transition to accent color (0.3s ease)
   - Buttons: opacity or color change
-- **Scroll reveals:** Projects fade-in as user scrolls (GSAP ScrollTrigger, optional)
+  - Social footer links: color → accent on hover
+- **Scroll reveals:** Projects fade-in as user scrolls (GSAP ScrollTrigger, **required for MVP**)
 - **No jiggle, no glitch, no surprise animations** — keep it professional
 
 ### Performance Constraints

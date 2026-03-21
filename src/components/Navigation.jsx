@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore'
 import { SECTIONS } from '../utils/constants'
 
 export function Navigation() {
   const active = useStore((s) => s.activeSection)
   const setActive = useStore((s) => s.setActiveSection)
+  const [visible, setVisible] = useState(false)
   const obs = useRef(null)
 
   useEffect(() => {
@@ -17,12 +18,20 @@ export function Navigation() {
     return () => obs.current?.disconnect()
   }, [setActive])
 
+  useEffect(() => {
+    function onScroll() {
+      setVisible(window.scrollY > window.innerHeight * 0.85)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   function go(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <header className="nav">
+    <header className={`nav ${visible ? 'visible' : ''}`}>
       <button className="nav-brand" onClick={() => go('hero')}>SP</button>
       <nav className="nav-menu">
         {SECTIONS.filter((s) => s !== 'hero').map((s) => (

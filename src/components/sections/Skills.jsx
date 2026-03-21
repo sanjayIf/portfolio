@@ -1,57 +1,52 @@
-import { skillCategories } from '../../data/skills'
-
-const tools = [
-  'Git', 'Postman', 'REST API', 'JWT', 'Laravel Spatie',
-  'Agora.io', 'Figma', 'Vite', 'DICOM', 'Artisan CLI',
-  'Docker basics', 'phpMyAdmin', 'Composer', 'Alpine.js', 'Linux',
-]
-
 export function SkillsSection() {
+  const skills = {
+    languages: ['Go', 'TypeScript', 'Python', 'JavaScript', 'SQL'],
+    frameworks: ['React', 'Node.js', 'Express', 'PostgreSQL'],
+    tools: ['Docker', 'AWS', 'Git', 'Linux'],
+    exploring: ['Rust', 'WebAssembly', 'Kubernetes', 'gRPC']
+  }
+
   return (
-    <section id="skills" className="section section-alt">
+    <section id="skills" className="skills">
       <div className="container">
-        <div className="section-label">
-          <span className="label-num">02</span>
-          <span className="label-text">Skills</span>
-        </div>
+        <h2 className="skills-label">Skills & Tools</h2>
 
-        <div className="sk-header">
-          <h2 className="section-heading">Tech Stack</h2>
-          <p className="sk-count">{skillCategories.reduce((a, c) => a + c.skills.length, 0)} technologies</p>
-        </div>
-
-        <div className="sk-table">
-          {skillCategories.map((cat) => (
-            <div key={cat.name} className="sk-row">
-              <div className="sk-cat">
-                <span className="sk-cat-dot" style={{ background: cat.color }} />
-                <span className="sk-cat-name" style={{ color: cat.color }}>{cat.name}</span>
-              </div>
-              <div className="sk-pills">
-                {cat.skills.map((s) => (
-                  <span
-                    key={s.name}
-                    className={`sk-pill ${s.level >= 0.8 ? 'sk-pill-primary' : ''}`}
-                    style={s.level >= 0.8 ? {
-                      background: `${cat.color}14`,
-                      borderColor: `${cat.color}55`,
-                      color: cat.color,
-                    } : {}}
-                  >
-                    {s.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="sk-tools">
-          <span className="sk-tools-label">Tools & Environment</span>
-          <div className="sk-tools-list">
-            {tools.map((t) => (
-              <span key={t} className="sk-tool">{t}</span>
+        <div className="sk-group">
+          <div className="sk-category">Languages & Frameworks</div>
+          <div className="sk-list">
+            {skills.languages.map((skill, i) => (
+              <span key={skill} className="sk-item">
+                {skill}
+                {i < skills.languages.length - 1 && <span className="sk-dot">·</span>}
+              </span>
             ))}
+          </div>
+          <div style={{ marginTop: '12px', display: 'flex', gap: '8px' }}>
+            {skills.frameworks.map((fw, i) => (
+              <span key={fw} className="sk-item" style={{ fontSize: '12px' }}>
+                {fw}
+                {i < skills.frameworks.length - 1 && <span className="sk-dot">·</span>}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="sk-group">
+          <div className="sk-category">Infrastructure & Tools</div>
+          <div className="sk-list">
+            {skills.tools.map((tool, i) => (
+              <span key={tool} className="sk-item">
+                {tool}
+                {i < skills.tools.length - 1 && <span className="sk-dot">·</span>}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="sk-tools-section">
+          <div className="sk-tools-label">Currently Exploring</div>
+          <div className="sk-tools-text">
+            {skills.exploring.join(' • ')}. Interested in systems design, distributed computing, and pushing the boundaries of what's possible with modern tooling.
           </div>
         </div>
       </div>

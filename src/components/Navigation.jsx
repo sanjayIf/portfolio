@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { GithubIcon } from './icons'
 import { useStore } from '../store/useStore'
 import { SECTIONS, NAV_LABELS } from '../utils/constants'
+import { scrollToId } from '../utils/scroll'
 import { profile } from '../data/profile'
 
 export function Navigation() {
@@ -23,7 +24,7 @@ export function Navigation() {
   }, [setActive])
 
   function go(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    scrollToId(id)
   }
 
   const items = SECTIONS.filter((s) => s !== 'hero')

@@ -10,6 +10,7 @@ export const profile = {
   hero: {
     role: 'Backend engineer, VR experimenter, always learning',
     headline: 'I build backends and experiment with VR.',
+    accent: ['backends', 'VR'],
     sub: "Some work. Some taught me expensive lessons. I'm still learning how to build at scale.",
     cta: 'See my work',
   },

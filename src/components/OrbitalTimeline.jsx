@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Map, Activity, Cog, Stethoscope, Building2, Radio, Phone, Boxes, Gamepad2, Link2, ArrowRight } from 'lucide-react'
 import { experienceHub, experienceNodes } from '../data/timeline'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -20,17 +20,43 @@ function nodePos(i, total, angle) {
   }
 }
 
+function relatedSet(active) {
+  const set = new Set()
+  if (!active) return set
+  active.relatedIds.forEach((id) => set.add(id))
+  experienceNodes.forEach((n) => { if (n.relatedIds.includes(active.id)) set.add(n.id) })
+  return set
+}
+
 export function OrbitalTimeline() {
   const reduced = useReducedMotion()
+  const wrapRef = useRef(null)
   const [angle, setAngle] = useState(0)
   const [auto, setAuto] = useState(true)
+  const [inView, setInView] = useState(false)
   const [activeId, setActiveId] = useState(null)
 
   useEffect(() => {
-    if (!auto || reduced) return
-    const id = setInterval(() => setAngle((a) => (a + 0.25) % 360), 50)
-    return () => clearInterval(id)
-  }, [auto, reduced])
+    const el = wrapRef.current
+    if (!el) return
+    const ob = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.05 })
+    ob.observe(el)
+    return () => ob.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!auto || reduced || !inView) return
+    let raf, last
+    function tick(t) {
+      if (last == null) last = t
+      const dt = (t - last) / 1000
+      last = t
+      setAngle((a) => (a + dt * 6) % 360)
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [auto, reduced, inView])
 
   useEffect(() => {
     if (!activeId) return
@@ -52,11 +78,11 @@ export function OrbitalTimeline() {
   }
 
   const active = experienceNodes.find((n) => n.id === activeId)
-  const rel = active ? active.relatedIds : []
+  const rel = relatedSet(active)
 
   return (
     <>
-      <div className="orbit-wrap" onClick={(e) => { if (e.target === e.currentTarget) reset() }}>
+      <div className="orbit-wrap" ref={wrapRef} onClick={(e) => { if (e.target === e.currentTarget) reset() }}>
         <div className="orbit-ring" style={{ width: 460, height: 460 }} />
         <div className="orbit-stage" onClick={(e) => { if (e.target === e.currentTarget) reset() }}>
           <div className="orbit-hub">
@@ -69,27 +95,36 @@ export function OrbitalTimeline() {
             const p = nodePos(i, experienceNodes.length, angle)
             const Icon = icons[n.icon] || Boxes
             const isActive = activeId === n.id
-            const isRel = rel.includes(n.id)
+            const isRel = rel.has(n.id)
+            const up = p.y > 0
             return (
               <div
                 key={n.id}
                 className={`orbit-node ${isActive ? 'active' : ''} ${isRel ? 'related' : ''}`}
                 style={{ transform: `translate(${p.x}px, ${p.y}px)`, zIndex: isActive ? 200 : p.z, opacity: isActive ? 1 : p.op }}
               >
-                <button className="orbit-node-dot" onClick={(e) => { e.stopPropagation(); toggle(n.id) }} onFocus={() => setAuto(false)} aria-label={n.title}>
+                <button
+                  className="orbit-node-dot"
+                  onClick={(e) => { e.stopPropagation(); toggle(n.id) }}
+                  onFocus={() => setAuto(false)}
+                  onBlur={() => { if (!activeId) setAuto(true) }}
+                  aria-label={n.title}
+                  aria-expanded={isActive}
+                  aria-controls={`orbit-card-${n.id}`}
+                >
                   <Icon size={16} />
                 </button>
                 <div className="orbit-node-label">{n.title}</div>
 
                 {isActive && (
-                  <div className="orbit-card" onClick={(e) => e.stopPropagation()}>
+                  <div className={`orbit-card ${up ? 'up' : ''}`} id={`orbit-card-${n.id}`} onClick={(e) => e.stopPropagation()}>
                     <div className="orbit-card-top">
                       <span className={`chip ${n.status === 'in-progress' ? 'wip' : 'live'}`}>
-                        {n.status === 'in-progress' ? 'In progress' : 'Shipped'}
+                        {n.status === 'in-progress' ? 'WIP' : 'Shipped'}
                       </span>
                       <span className="p-index">{n.category}</span>
                     </div>
-                    <h4>{n.title}</h4>
+                    <h3>{n.title}</h3>
                     <p>{n.blurb}</p>
                     <div className="orbit-card-tech">
                       {n.tech.map((t) => <span key={t} className="p-badge">{t}</span>)}
@@ -127,9 +162,9 @@ export function OrbitalTimeline() {
         {experienceNodes.map((n) => (
           <div className="exp-item" key={n.id}>
             <div className="exp-item-top">
-              <h4>{n.title}</h4>
+              <h3>{n.title}</h3>
               <span className={`chip ${n.status === 'in-progress' ? 'wip' : ''}`}>
-                {n.status === 'in-progress' ? 'In progress' : 'Shipped'}
+                {n.status === 'in-progress' ? 'WIP' : 'Shipped'}
               </span>
             </div>
             <div className="cat">{n.category}</div>

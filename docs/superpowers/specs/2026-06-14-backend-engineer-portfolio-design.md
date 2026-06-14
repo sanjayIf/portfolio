@@ -117,8 +117,9 @@ Keep Sanjay's voice; correct the placeholder facts.
 - Body (kept, with one factual fix): keep both paragraphs, but change "comfortable with Go and React"
   → "comfortable with **Laravel, PHP, and React**". Keep the VR/AR line and the
   performance-vs-maintainability line.
-- Stats block (real): `📍 Anand, Gujarat` / `⚙️ Laravel Developer at Invisible Fiction · since May 2024`
-  / `🎓 Always learning something new`. (Drop the unverifiable "5+ years" line.)
+- Real facts (location, role, company, since) are consolidated into the mono **whoami identity
+  card** rather than a separate emoji stat list — same information, one technical treatment. The
+  unverifiable "5+ years" line is dropped.
 - Treatment: char-by-char scroll-driven opacity reveal on the body (framer `useScroll`), plus a small
   mono **identity card** to the side — a stylized `whoami` / JSON-ish block built from the real facts
   (name, role, location, focus). Decorative, content-derived.

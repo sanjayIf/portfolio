@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { profile } from '../../data/profile'
 
 function Word({ progress, range, children }) {
@@ -8,8 +9,12 @@ function Word({ progress, range, children }) {
 }
 
 function AnimatedText({ text }) {
+  const reduced = useReducedMotion()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'start 0.35'] })
+
+  if (reduced) return <p className="about-body">{text}</p>
+
   const words = text.split(' ')
   return (
     <p className="about-body" ref={ref}>

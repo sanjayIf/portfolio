@@ -1,24 +1,70 @@
-export function AboutSection() {
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { profile } from '../../data/profile'
+
+function Word({ progress, range, children }) {
+  const opacity = useTransform(progress, range, [0.18, 1])
+  return <motion.span className="about-word" style={{ opacity }}>{children} </motion.span>
+}
+
+function AnimatedText({ text }) {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'start 0.35'] })
+  const words = text.split(' ')
   return (
-    <section className="about">
-      <div className="container">
-        <h2 className="about-lead">
-          I don't always get it right on the first try.
-        </h2>
-        <div className="about-body-wrap">
-          <p className="about-body">
-            But I learn fast and I'm honest about where I struggle. I've built backends that scale (usually).
-            I've also built backends that didn't, which taught me things no tutorial could.
-          </p>
-          <p className="about-body">
-            I'm comfortable with Go and React. I tinker with VR and AR because the edges are where interesting things happen.
-            Still learning how to balance performance with maintainability. That journey is ongoing.
-          </p>
-          <p className="about-stats">
-            📍 Based in San Francisco<br />
-            ⚙️ 5+ years building systems<br />
-            🎓 Always learning something new
-          </p>
+    <p className="about-body" ref={ref}>
+      {words.map((w, i) => {
+        const start = i / words.length
+        const end = start + 1 / words.length
+        return <Word key={i} progress={scrollYProgress} range={[start, end]}>{w}</Word>
+      })}
+    </p>
+  )
+}
+
+export function AboutSection() {
+  const a = profile.about
+  const w = profile.whoami
+
+  return (
+    <section className="section about" id="about">
+      <div className="wrap">
+        <div className="section-head">
+          <span className="section-index">01 / about</span>
+          <span className="eyebrow">about</span>
+        </div>
+        <div className="about-grid">
+          <div>
+            <motion.h2
+              className="about-lead"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.6 }}
+            >
+              {a.lead}
+            </motion.h2>
+            {a.body.map((t, i) => <AnimatedText key={i} text={t} />)}
+          </div>
+
+          <motion.div
+            className="whoami"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="whoami-bar"><i /><i /><i /><span>~/sanjay — whoami</span></div>
+            <div className="whoami-body">
+              <div className="whoami-row"><span className="whoami-key">name</span><span className="whoami-val">{w.name}</span></div>
+              <div className="whoami-row"><span className="whoami-key">role</span><span className="whoami-val">{w.role}</span></div>
+              <div className="whoami-row"><span className="whoami-key">company</span><span className="whoami-val">{w.company}</span></div>
+              <div className="whoami-row"><span className="whoami-key">since</span><span className="whoami-val">{w.since}</span></div>
+              <div className="whoami-row"><span className="whoami-key">location</span><span className="whoami-val">{w.location}</span></div>
+              <div className="whoami-row"><span className="whoami-key">focus</span><span className="whoami-val">{w.focus.join(', ')}</span></div>
+              <div className="whoami-comment"># still learning, always</div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

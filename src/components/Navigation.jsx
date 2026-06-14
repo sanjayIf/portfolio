@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { GithubIcon } from './icons'
 import { useStore } from '../store/useStore'
-import { SECTIONS } from '../utils/constants'
+import { SECTIONS, NAV_LABELS } from '../utils/constants'
+import { profile } from '../data/profile'
 
 export function Navigation() {
   const active = useStore((s) => s.activeSection)
@@ -9,40 +12,39 @@ export function Navigation() {
   const obs = useRef(null)
 
   useEffect(() => {
+    const t = setTimeout(() => setVisible(true), 450)
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean)
     obs.current = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
-      { rootMargin: '-10% 0px -60% 0px', threshold: 0 }
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
     )
     els.forEach((el) => obs.current.observe(el))
-    return () => obs.current?.disconnect()
+    return () => { clearTimeout(t); obs.current?.disconnect() }
   }, [setActive])
-
-  useEffect(() => {
-    function onScroll() {
-      setVisible(window.scrollY > window.innerHeight * 0.85)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   function go(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const items = SECTIONS.filter((s) => s !== 'hero')
+
   return (
     <header className={`nav ${visible ? 'visible' : ''}`}>
-      <button className="nav-brand" onClick={() => go('hero')}>SP</button>
+      <button className="nav-brand" onClick={() => go('hero')}>
+        sanjay<span className="caret">_</span>
+      </button>
       <nav className="nav-menu">
-        {SECTIONS.filter((s) => s !== 'hero').map((s) => (
-          <button
-            key={s}
-            className={`nav-item ${active === s ? 'active' : ''}`}
-            onClick={() => go(s)}
-          >
-            {s}
+        {items.map((s) => (
+          <button key={s} className={`nav-item ${active === s ? 'active' : ''}`} onClick={() => go(s)}>
+            {active === s && (
+              <motion.span layoutId="nav-dot" className="nav-dot" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
+            )}
+            <span style={{ position: 'relative' }}>{NAV_LABELS[s]}</span>
           </button>
         ))}
+        <a className="nav-gh" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
+          <GithubIcon size={16} />
+        </a>
       </nav>
     </header>
   )

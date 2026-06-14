@@ -1,21 +1,24 @@
 import { useState, useEffect } from 'react'
 
 export function Loader({ onDone }) {
-  const [expanding, setExpanding] = useState(false)
+  const [fill, setFill] = useState(false)
   const [done, setDone] = useState(false)
+  const [label, setLabel] = useState('booting')
 
   useEffect(() => {
-    const start = requestAnimationFrame(() => setExpanding(true))
-    const t = setTimeout(() => {
+    const a = requestAnimationFrame(() => setFill(true))
+    const t1 = setTimeout(() => setLabel('ready'), 1300)
+    const t2 = setTimeout(() => {
       setDone(true)
       setTimeout(onDone, 500)
-    }, 1400)
-    return () => { cancelAnimationFrame(start); clearTimeout(t) }
+    }, 1750)
+    return () => { cancelAnimationFrame(a); clearTimeout(t1); clearTimeout(t2) }
   }, [onDone])
 
   return (
     <div className={`loader ${done ? 'done' : ''}`}>
-      <div className={`loader-line ${expanding ? 'expanding' : ''}`} />
+      <div className="loader-tag">$ <b>{label}</b><span className="caret">_</span></div>
+      <div className="loader-bar"><span className={fill ? 'fill' : ''} /></div>
     </div>
   )
 }

@@ -1,21 +1,23 @@
 import { useState, useCallback } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { Navigation } from './components/Navigation'
 import { Loader } from './components/Loader'
-import { ScrollAnimations } from './components/ScrollAnimations'
+import { CustomCursor } from './components/CustomCursor'
 import { HeroSection } from './components/sections/Hero'
 import { AboutSection } from './components/sections/About'
 import { SkillsSection } from './components/sections/Skills'
 import { ProjectsSection } from './components/sections/Projects'
 import { TimelineSection } from './components/sections/Timeline'
-import { ContactSection } from './components/sections/Contact'
+import { Footer } from './components/Footer'
 
 function App() {
   const [showLoader, setShowLoader] = useState(true)
-  const handleLoaderDone = useCallback(() => setShowLoader(false), [])
+  const done = useCallback(() => setShowLoader(false), [])
 
   return (
-    <>
-      {showLoader && <Loader onDone={handleLoaderDone} />}
+    <MotionConfig reducedMotion="user">
+      {showLoader && <Loader onDone={done} />}
+      <CustomCursor />
       <Navigation />
       <main id="content">
         <HeroSection />
@@ -23,10 +25,9 @@ function App() {
         <SkillsSection />
         <ProjectsSection />
         <TimelineSection />
-        <ContactSection />
+        <Footer />
       </main>
-      <ScrollAnimations />
-    </>
+    </MotionConfig>
   )
 }
 

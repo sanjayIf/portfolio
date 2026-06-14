@@ -49,12 +49,12 @@ All real, no invented facts.
 | `--signal-wip` | `#f5b342` | WIP status |
 | `--signal-muted` | `#5b6672` | discontinued / archived |
 
-### Typography
+### Typography ("Developer Mono" pairing — avoids the overused Space Grotesk/Inter)
 
-- **Display / headings:** Space Grotesk (400–700).
-- **Body:** Inter (400–500).
-- **Mono accent:** JetBrains Mono — section indices (`01`), tech badges, category labels, nav,
-  terminal touches. This is the element that makes the site read "engineer."
+- **Display / headings:** IBM Plex Sans (500–700) — clean, technical, readable at scale.
+- **Body:** IBM Plex Sans (400).
+- **Mono signature:** JetBrains Mono — eyebrows, section indices (`01`), tech badges, category
+  labels, nav, identity card, footer credits. This is the element that makes the site read "engineer."
 - Loaded via Google Fonts with `display=swap`; system fallbacks so the page stays readable if fonts fail.
 - Extreme size contrast: clamp hero headline down to 11px mono labels.
 

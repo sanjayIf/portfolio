@@ -6,13 +6,14 @@ export function Loader({ onDone }) {
   const [label, setLabel] = useState('booting')
 
   useEffect(() => {
+    let t3
     const a = requestAnimationFrame(() => setFill(true))
     const t1 = setTimeout(() => setLabel('ready'), 1300)
     const t2 = setTimeout(() => {
       setDone(true)
-      setTimeout(onDone, 500)
+      t3 = setTimeout(onDone, 500)
     }, 1750)
-    return () => { cancelAnimationFrame(a); clearTimeout(t1); clearTimeout(t2) }
+    return () => { cancelAnimationFrame(a); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3) }
   }, [onDone])
 
   return (

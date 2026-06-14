@@ -62,10 +62,10 @@ export function ParticleField({ active = true }) {
     <Canvas
       camera={{ position: [0, 0, 12], fov: 55 }}
       dpr={[1, 1.5]}
-      gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: false, powerPreference: 'high-performance' }}
       frameloop={still ? 'demand' : 'always'}
-      style={{ background: 'transparent' }}
     >
+      <color attach="background" args={['#0a0d12']} />
       <Cloud />
       <EffectComposer>
         <Bloom intensity={1.1} luminanceThreshold={0.12} luminanceSmoothing={0.5} mipmapBlur />

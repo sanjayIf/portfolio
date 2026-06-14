@@ -18,7 +18,8 @@ export function ProjectsModal({ open, onClose, projects }) {
     restore.current = document.activeElement
     document.body.style.overflow = 'hidden'
 
-    const items = ref.current.querySelectorAll('button, a, [tabindex]')
+    if (!ref.current) return
+    const items = ref.current.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
     items[0]?.focus()
 
     function key(e) {

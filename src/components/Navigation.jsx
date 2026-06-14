@@ -35,7 +35,7 @@ export function Navigation() {
       </button>
       <nav className="nav-menu">
         {items.map((s) => (
-          <button key={s} className={`nav-item ${active === s ? 'active' : ''}`} onClick={() => go(s)}>
+          <button key={s} className={`nav-item ${active === s ? 'active' : ''}`} aria-current={active === s ? 'true' : undefined} onClick={() => go(s)}>
             {active === s && (
               <motion.span layoutId="nav-dot" className="nav-dot" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
             )}

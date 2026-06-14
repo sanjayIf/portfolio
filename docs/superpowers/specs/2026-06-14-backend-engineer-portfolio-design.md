@@ -36,13 +36,15 @@ All real, no invented facts.
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--bg` | `#07090c` | page background |
-| `--bg-elev` | `#0c1014` | raised panels |
-| `--surface` | `#11161c` | cards / tiles |
-| `--border` | `#1b232c` | hairlines, tile borders |
+| `--bg` | `#0a0d12` | page background |
+| `--bg-elev` | `#0d1117` | raised panels |
+| `--surface` | `#11161d` | cards / tiles |
+| `--surface-2` | `#161c24` | nested surface |
+| `--border` | `#1e2630` | hairlines, tile borders |
+| `--border-2` | `#2a3441` | stronger borders |
 | `--text` | `#e6edf3` | primary text |
-| `--text-2` | `#8b97a3` | secondary text |
-| `--text-3` | `#5b6672` | tertiary / labels |
+| `--text-2` | `#8b97a6` | secondary text |
+| `--text-3` | `#7e8b9a` | tertiary / labels (≈4.5:1 on surface, AA) |
 | `--accent` | `#22d3ee` | electric cyan |
 | `--accent-2` | `#0891b2` | deep cyan (gradients) |
 | `--accent-glow` | `rgba(34,211,238,0.15)` | hover glow |

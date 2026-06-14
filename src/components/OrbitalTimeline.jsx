@@ -32,6 +32,15 @@ export function OrbitalTimeline() {
     return () => clearInterval(id)
   }, [auto, reduced])
 
+  useEffect(() => {
+    if (!activeId) return
+    function onKey(e) {
+      if (e.key === 'Escape') { setActiveId(null); setAuto(true) }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [activeId])
+
   function toggle(id) {
     if (activeId === id) { setActiveId(null); setAuto(true) }
     else { setActiveId(id); setAuto(false) }
@@ -67,7 +76,7 @@ export function OrbitalTimeline() {
                 className={`orbit-node ${isActive ? 'active' : ''} ${isRel ? 'related' : ''}`}
                 style={{ transform: `translate(${p.x}px, ${p.y}px)`, zIndex: isActive ? 200 : p.z, opacity: isActive ? 1 : p.op }}
               >
-                <button className="orbit-node-dot" onClick={(e) => { e.stopPropagation(); toggle(n.id) }} aria-label={n.title}>
+                <button className="orbit-node-dot" onClick={(e) => { e.stopPropagation(); toggle(n.id) }} onFocus={() => setAuto(false)} aria-label={n.title}>
                   <Icon size={16} />
                 </button>
                 <div className="orbit-node-label">{n.title}</div>

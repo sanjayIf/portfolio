@@ -16,6 +16,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <a href="#content" className="skip-link">Skip to content</a>
       {showLoader && <Loader onDone={done} />}
       <CustomCursor />
       <Navigation />
